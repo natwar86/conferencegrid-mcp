@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "conferencegrid": {
+      "type": "http",
+      "url": "https://conferencegrid.com/api/mcp"
+    }
+  }
+}

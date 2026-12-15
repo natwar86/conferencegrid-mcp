@@ -1,0 +1,15 @@
+{
+  "name": "conferencegrid",
+  "description": "The ConferenceGrid plugin: verified B2B conference data over MCP.",
+  "owner": {
+    "name": "ConferenceGrid LLC",
+    "email": "data@conferencegrid.com"
+  },
+  "plugins": [
+    {
+      "name": "conferencegrid",
+      "source": "./",
+      "description": "Verified B2B conference data: dates, sponsors, exhibitors, speakers and open calls for speakers."
+    }
+  ]
+}

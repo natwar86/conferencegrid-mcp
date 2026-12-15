@@ -52,7 +52,7 @@ ConferenceGrid in the browser window that opens, click **Allow**. Sign-in is a
 one-time link sent to your email, and an account is created on first sign-in.
 There is no API key.
 
-**Claude** (web, desktop): Settings → Connectors → Add custom connector. Paste
+**Claude** (web, desktop): Customize → Connectors → Add custom connector. Paste
 the URL and leave the OAuth fields empty; Claude discovers them.
 
 **Claude Code**
@@ -62,6 +62,20 @@ claude mcp add --transport http conferencegrid https://conferencegrid.com/api/mc
 ```
 
 then `/mcp`, pick `conferencegrid`, choose **Authenticate**.
+
+**Claude Code plugin**: this repository is also a plugin marketplace. The
+plugin adds the server and one skill that tells Claude which tool answers
+which conference question.
+
+```bash
+claude plugin marketplace add natwar86/conferencegrid-mcp
+```
+
+```bash
+claude plugin install conferencegrid@conferencegrid
+```
+
+Then `/mcp`, pick `conferencegrid`, choose **Authenticate**.
 
 **ChatGPT**: add it as a custom connector with the same URL. The server ships
 `search` and `fetch` on OpenAI's contract alongside the domain tools.

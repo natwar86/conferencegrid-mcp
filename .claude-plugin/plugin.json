@@ -1,0 +1,30 @@
+{
+  "name": "conferencegrid",
+  "displayName": "ConferenceGrid",
+  "version": "1.0.0",
+  "description": "Verified B2B conference data in Claude: dates, locations, sponsors, exhibitors, speakers and open calls for speakers. See every event a company sponsors or exhibits at.",
+  "author": {
+    "name": "ConferenceGrid LLC",
+    "email": "data@conferencegrid.com",
+    "url": "https://conferencegrid.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/natwar86/conferencegrid-mcp",
+  "homepage": "https://conferencegrid.com/connect",
+  "keywords": [
+    "conferences",
+    "trade shows",
+    "events",
+    "sponsors",
+    "exhibitors",
+    "speakers",
+    "call for speakers",
+    "event marketing",
+    "field marketing",
+    "mcp"
+  ],
+  "documentationUrl": "https://conferencegrid.com/mcp",
+  "supportUrl": "https://conferencegrid.com/contact",
+  "privacyPolicyUrl": "https://conferencegrid.com/privacy-policy",
+  "termsOfServiceUrl": "https://conferencegrid.com/terms-of-service"
+}
