@@ -10,9 +10,8 @@ model remembers.
 https://conferencegrid.com/api/mcp
 ```
 
-Use the apex domain exactly as written. The `www` form redirects, and most
-clients turn a redirect into a request this endpoint refuses, which looks like
-a broken server rather than a wrong address.
+Use the address exactly as written, without `www`. The `www` form redirects,
+and most clients then send a request this endpoint refuses.
 
 Full documentation: **https://conferencegrid.com/mcp**
 
@@ -45,56 +44,19 @@ Questions it handles well:
 
 ## Connect it
 
-Every client does the same three things: paste the URL, sign in to
-ConferenceGrid in the browser window that opens, click **Allow**. Sign-in is a
-one-time link sent to your email, and an account is created on first sign-in.
-There is no API key.
+Every client does the same three things: add the address above, sign in to
+ConferenceGrid in the browser window that opens, and click **Allow**. An
+account is created on first sign-in.
 
-**Claude** (web, desktop): Customize → Connectors → Add custom connector. Paste
-the URL and leave the OAuth fields empty; Claude discovers them.
+Steps for Claude, ChatGPT, Claude Code, Cursor, VS Code and other clients are
+on one page: **https://conferencegrid.com/connect**
 
-**Claude Code**
+This repository is also a Claude plugin. The plugin adds the server and one
+skill that tells Claude which tool answers which conference question.
 
-```bash
-claude mcp add --transport http conferencegrid https://conferencegrid.com/api/mcp
-```
-
-then `/mcp`, pick `conferencegrid`, choose **Authenticate**.
-
-**Claude Code plugin**: this repository is also a plugin marketplace. The
-plugin adds the server and one skill that tells Claude which tool answers
-which conference question.
-
-```bash
-claude plugin marketplace add natwar86/conferencegrid-mcp
-```
-
-```bash
-claude plugin install conferencegrid@conferencegrid
-```
-
-Then `/mcp`, pick `conferencegrid`, choose **Authenticate**.
-
-**ChatGPT**: add it as a custom connector with the same URL. The server ships
-`search` and `fetch` on OpenAI's contract alongside the domain tools.
-
-**Anything else** that speaks Streamable HTTP and OAuth 2.1 with PKCE: point it
-at the URL. Discovery is standard — an unauthenticated call returns `401` with
-a `WWW-Authenticate` header naming the protected-resource metadata, which names
-the authorization server at `/.well-known/oauth-authorization-server`. Clients
-identify with a Client ID Metadata Document URL or through dynamic
-registration. Public clients only, S256 only.
-
-Check it is up:
-
-```bash
-curl -si -X POST https://conferencegrid.com/api/mcp \
-  -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | head -5
-```
-
-A `401` carrying `WWW-Authenticate: Bearer resource_metadata=...` is the healthy
-answer: the server is up and asking you to sign in.
+The server speaks Streamable HTTP and OAuth 2.1 with PKCE. Discovery is
+standard, and clients identify with a Client ID Metadata Document or through
+dynamic registration. Public clients only, S256 only.
 
 ---
 
@@ -142,12 +104,11 @@ silence.
 
 ---
 
-This repository is the public home of the connector: documentation, the
-registry manifest (`server.json`) and the mark. The server itself is hosted by
-ConferenceGrid, so there is nothing here to install.
+This repository is the public home of the connector: documentation and the
+registry manifest. ConferenceGrid hosts the server itself.
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io)
 as `com.conferencegrid/conferencegrid`.
 
-The docs and `server.json` are MIT-licensed (see `LICENSE`). The ConferenceGrid
-name and mark are not covered by it.
+The documentation and the manifest are MIT-licensed. The ConferenceGrid name
+and mark are not covered by that license.
