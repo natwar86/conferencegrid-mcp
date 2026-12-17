@@ -1,7 +1,5 @@
 # ConferenceGrid MCP server
 
-<img src="logo.png" alt="" width="96" align="right">
-
 Ask Claude, ChatGPT or any MCP client about B2B conferences and get answers
 from a catalogue that re-verifies itself daily, instead of from whatever the
 model remembers.
